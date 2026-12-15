@@ -70,6 +70,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-admin-bar: var(--admin-bar);
+  --color-admin-bar-foreground: var(--admin-bar-foreground);
+  --color-admin-accent: var(--admin-accent);
+  --color-admin-accent-soft: var(--admin-accent-soft);
+  --color-admin-accent-foreground: var(--admin-accent-foreground);
+  --color-admin-canvas: var(--admin-canvas);
 }
 
 :root {
@@ -106,6 +112,12 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --admin-bar: oklch(0.22 0.005 60);
+  --admin-bar-foreground: oklch(0.98 0 0);
+  --admin-accent: oklch(0.64 0.07 60);
+  --admin-accent-soft: oklch(0.95 0.015 60);
+  --admin-accent-foreground: oklch(0.99 0 0);
+  --admin-canvas: oklch(0.975 0 0);
 }
 
 .dark {

@@ -1,0 +1,12 @@
+[
+  {"capability":"code","source":"code archive (TanStack Start static-site renderer, 5 pages, admin editor)","outcome":"migrated","status":"verified","next_action":null},
+  {"capability":"design and page structure","source":"src/site/*.html, public/*.css","outcome":"preserved unchanged","status":"verified","next_action":null},
+  {"capability":"content","source":"previous doctor's copy, photos and reels","outcome":"removed and replaced with researched content for Dr. Vanush Karapetyan","status":"verified","next_action":"owner to confirm education, experience and exact visiting hours"},
+  {"capability":"schema","source":"none (no database)","outcome":"not applicable","status":"verified","next_action":null},
+  {"capability":"records","source":"none","outcome":"not applicable","status":"verified","next_action":null},
+  {"capability":"auth identities","source":"browser-only admin editor (localStorage)","outcome":"kept as in source","status":"verified","next_action":null},
+  {"capability":"uploaded file bytes","source":"reel videos and posters on the old project's asset storage","outcome":"replaced with new doctor's reels in this project's asset storage","status":"verified","next_action":null},
+  {"capability":"external providers","source":"WhatsApp links, Instagram links, Google Maps embed, Google Fonts","outcome":"preserved, pointed at new doctor","status":"verified","next_action":null},
+  {"capability":"public endpoints, webhooks, schedules, secrets","source":"none","outcome":"not applicable","status":"verified","next_action":null},
+  {"capability":"cutover","source":"Vercel build preset in vite.config","outcome":"not carried over; site is hosted on Lovable","status":"accepted","next_action":null}
+]
