@@ -22,7 +22,13 @@ export type AppointmentRequest = {
   page: string;
   createdAt: number;
   read: boolean;
+  status?: string;
+  notes?: string;
+  followUp?: string;
 };
+export const REQUEST_STATUSES = ["new", "contacted", "booked", "came", "cancelled", "done"] as const;
+/** Requests saved by the public form carry only `read`; the status is derived until one is chosen. */
+export const requestStatus = (r: AppointmentRequest) => r.status ?? (r.read ? "contacted" : "new");
 export type Account = { username: string; password: string };
 
 export const KEYS = {
@@ -31,7 +37,30 @@ export const KEYS = {
   faqs: "site_admin_faqs_v1",
   requests: "site_admin_requests_v1",
   account: "site_admin_account_v1",
+  patients: "site_admin_patients_v1",
+  operations: "site_admin_operations_v1",
+  invoices: "site_admin_invoices_v1",
 } as const;
+
+/** Site picture slot shown beside each default procedure in the Services tab. */
+export const SERVICE_IMAGE_SLOTS = [
+  "service-protez", "service-diz-kalca", "service-artroskopi", "service-omuz-dirsek", "service-ayak-bilek",
+  "service-omurga", "service-deformite", "service-boy-uzatma", "service-tumor", "service-cocuk",
+];
+export const CONTENT_KEY = "site_local_content_v1";
+export type LocalContent = { langs: Record<string, Record<string, string>>; images: Record<string, string> };
+export function readContent(): LocalContent {
+  const parsed = load<Partial<LocalContent> | null>(CONTENT_KEY, null);
+  return { langs: parsed?.langs ?? {}, images: parsed?.images ?? {} };
+}
+export function fileToDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Could not read the file."));
+    reader.readAsDataURL(file);
+  });
+}
 
 export const DEFAULT_CONTACT: ContactInfo = {
   doctor: "Dr. Vanush Karapetyan",
@@ -45,23 +74,19 @@ export const DEFAULT_CONTACT: ContactInfo = {
   facebook: "",
 };
 
-const SERVICE_NAMES = [
-  "Breast Augmentation",
-  "Breast Reduction",
-  "Breast Lift (Mastopexy)",
-  "Ballerina Breast",
-  "Abdominoplasty",
-  "Lower Body Lift",
-  "Liposuction",
-  "Lipofilling",
-  "Diastasis Repair",
-  "Revision Body Surgery",
+const SERVICE_LIST: [string, string][] = [
+  ["Breast Augmentation", "Implants chosen by indication — for your anatomy, proportions and the result you want."],
+  ["Breast Reduction", "Reduction mammoplasty: less weight and volume, and a breast reshaped in proportion to the body."],
+  ["Breast Lift (Mastopexy)", "Lifting and reshaping the breast — with small implants or without them, depending on indications."],
+  ["Ballerina Breast", "A natural breast with harmonious contours and moderate volume instead of maximum size."],
+  ["Abdominoplasty", "Removes excess abdominal skin and tissue, the skin-fat apron and laxity of the abdominal wall."],
+  ["Lower Body Lift", "One operation for the abdomen, flanks, buttocks and back — excess skin removed around the body."],
+  ["Liposuction", "Contouring of local fat deposits — performed only for patients without excess weight."],
+  ["Lipofilling", "Your own fat used to add volume and refine contours, often combined with another operation."],
+  ["Diastasis Repair", "Diastasis of the rectus muscles does not close on its own — it is fully sutured in abdominoplasty."],
+  ["Revision Body Surgery", "Correction after previous operations — planned individually around scars and changed anatomy."],
 ];
-export const DEFAULT_SERVICES: Service[] = SERVICE_NAMES.map((name, i) => ({
-  id: `s${i + 1}`,
-  name,
-  description: "",
-}));
+export const DEFAULT_SERVICES: Service[] = SERVICE_LIST.map(([name, description], i) => ({ id: `s${i + 1}`, name, description }));
 
 export const DEFAULT_FAQS: Faq[] = [
   {

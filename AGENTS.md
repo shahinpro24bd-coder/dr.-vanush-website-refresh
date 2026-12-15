@@ -35,3 +35,5 @@ use the editor.
 - Inline page scripts must branch on `window.__SITE_LANG__` using the same language codes as `SITE_LANGS`.
 - Public pages are static HTML/CSS/JS under `src/site` and `public/`, rendered by `renderSitePage`; keep their markup and stylesheets intact so the imported design stays unchanged.
 - Reel videos and posters are Lovable assets referenced by relative `/__l5e/` URLs; pointers live in `src/assets/reels`.
+- The admin (`/admin`) keeps the layout of the owner's reference admin: dark top bar with one Save button, a row of section buttons, white square panels; shared class strings live in `src/components/admin/ui.ts`. Why: the owner wants one familiar admin across their sites.
+- Admin data and page edits are stored in the browser (`src/lib/admin-store.ts`); the page editor edits the live page in a frame through `public/js/editor.js` and writes texts and pictures only on Save.
