@@ -34,6 +34,6 @@ use the editor.
 - Page copy lives as keyed text in `src/site/*.html` (English source) plus `fallback.generated.json`; a text key is the hash of its English source, so changing English copy means regenerating the snapshot with the translation for the new key.
 - Inline page scripts must branch on `window.__SITE_LANG__` using the same language codes as `SITE_LANGS`.
 - Public pages are static HTML/CSS/JS under `src/site` and `public/`, rendered by `renderSitePage`; keep their markup and stylesheets intact so the imported design stays unchanged.
-- Reel videos and posters are Lovable assets referenced by relative `/__l5e/` URLs; pointers live in `src/assets/reels`.
+- Everything a public page loads (pictures, reel videos and posters in `public/reels`, fonts, scripts) is a file in `public/` referenced by a root-relative path; never a `/__l5e/` asset URL. Why: the site is also hosted on Vercel from GitHub, where Lovable asset URLs return 404.
 - The admin (`/admin`) keeps the layout of the owner's reference admin: dark top bar with one Save button, a row of section buttons, white square panels; shared class strings live in `src/components/admin/ui.ts`. Why: the owner wants one familiar admin across their sites.
 - Admin data and page edits are stored in the browser (`src/lib/admin-store.ts`); the page editor edits the live page in a frame through `public/js/editor.js` and writes texts and pictures only on Save.
